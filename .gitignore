@@ -1,0 +1,26 @@
+# Entornos virtuales
+venv/
+.env
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Modelos locales (descargados automáticamente al ejecutar)
+models/
+
+# Base de datos de embeddings locales y vectores .npy (datos biométricos privados)
+embeddings/
+
+# Directorios de registros y capturas de intrusos
+logs/
+
+# Imágenes locales y capturas
+*.jpg
+*.png
+*.csv

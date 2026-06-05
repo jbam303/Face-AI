@@ -1,0 +1,34 @@
+## Model options:
+##   buffalo_s  → Fast     scrfd_500m  + MobileFaceNet   ~60 MB
+##   buffalo_m  → Balanced scrfd_2.5g  + R50              ~150 MB
+##   buffalo_l  → Accurate scrfd_10g   + R50              ~350 MB  ← recommended
+model: buffalo_l
+
+recognition:
+  threshold: 0.50
+  max_embeddings_per_person: 10
+
+camera:
+  source: 0
+  width: 1280
+  height: 720
+  fps_limit: 30
+  flip: true
+
+paths:
+  embeddings_dir: embeddings/
+  logs_dir: logs/
+  unknown_dir: logs/unknown/
+
+detection:
+  # 320=fast (close-up only), 480=balanced, 640=accurate at distance
+  det_size: [480, 480]
+
+hands:
+  max_hands: 4 # up to 4 simultaneous painters / RPS players
+  detection_confidence: 0.50 # lower = detects smaller/farther hands
+  tracking_confidence: 0.40
+
+alerts:
+  unknown_cooldown_seconds: 2
+  save_unknown_screenshot: true
